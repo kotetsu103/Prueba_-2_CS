@@ -1,0 +1,45 @@
+﻿@model List<Prueba__2_CS.Models.UserModel>
+@{
+    ViewData["Title"] = "Usuarios";
+    int currentPage = ViewBag.CurrentPage;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Lista de Usuarios</h2>
+
+    <div class="row">
+        @foreach (var user in Model)
+        {
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="@user.Picture.Large" class="card-img-top" alt="Foto de @user.Name.First">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@user.Name.First @user.Name.Last</h5>
+                        <p class="card-text text-muted">@user.Email</p>
+                        <a asp-controller="Users" asp-action="Details"
+                           asp-route-email="@user.Email" asp-route-page="@currentPage"
+                           class="btn btn-outline-primary btn-sm">
+                            Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)">Anterior</a>
+                </li>
+                <li class="page-item active">
+                    <span class="page-link">@currentPage</span>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

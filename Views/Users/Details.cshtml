@@ -1,0 +1,34 @@
+﻿@model Prueba__2_CS.Models.UserModel
+@{
+    ViewData["Title"] = "Detalles Usuario";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="row g-0">
+            <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
+                <img src="@Model.Picture.Large" class="img-fluid rounded shadow-sm" alt="Foto de @Model.Name.First">
+            </div>
+
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title">@Model.Name.Title @Model.Name.First @Model.Name.Last</h3>
+
+                    <p class="card-text">
+                        <strong>Usuario:</strong> @Model.Login.Username <br />
+                        <strong>Email:</strong> @Model.Email <br />
+                        <strong>Teléfono:</strong> @Model.Phone <br />
+                        <strong>Fecha de nacimiento:</strong> @Model.Dob.Date.ToString("dd/MM/yyyy") (@Model.Dob.Age años) <br />
+                        <strong>ID Oficial:</strong> @Model.Id.Name - @Model.Id.Value <br />
+                        <strong>Zona horaria:</strong> @Model.Location.Timezone.Description (@Model.Location.Timezone.Offset) <br />
+                        <strong>Código Postal:</strong> @Model.Location.PostcodeAsString <br />
+                        <strong>Nacionalidad:</strong> @Model.Nat <br />
+                        <strong>UUID:</strong> @Model.Login.Uuid
+                    </p>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary mt-2">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
